@@ -142,8 +142,11 @@ function drawImageCover(img, index = 0) {
   }
 
   const dx = (cw - dw) * 0.5 + offsetX;
-  const verticalOffset = Math.min(ch * 0.06, 52);
-  const dy = (ch - dh) * 0.5 + verticalOffset;
+  // Keep higher framing in Hero, then smoothly lower on scroll so full head stays below navbar
+  const heroDy = (ch - dh) * 0.5 + Math.min(ch * 0.06, 52);
+  const minTop = Math.min(ch * 0.065, 62 * dpr);
+  const scrollDy = Math.max((ch - dh) * 0.5 + minTop, minTop);
+  const dy = heroDy + (scrollDy - heroDy) * heroExitProgress;
 
   ctx.drawImage(img, dx, dy, dw, dh);
 
