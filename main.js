@@ -5,11 +5,12 @@
 
 const TOTAL_FRAMES = 872;
 const FRAME_PREFIX = 'frames/frame_';
-const FRAME_EXT = '.png';
+const FRAME_EXT = '.webp';
 
 // DOM Elements
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+const canvasViewport = document.getElementById('canvas-viewport');
 const loader = document.getElementById('loader');
 const loaderBar = document.getElementById('loader-bar');
 const loaderPercent = document.getElementById('loader-percent');
@@ -28,6 +29,7 @@ let isInitialReady = false;
 let targetProgress = 0;
 let currentProgress = 0;
 let lastRenderedFrame = -1;
+let lastOverlayAlpha = '';
 let dpr = 1;
 
 // Helper to format frame path
@@ -45,11 +47,19 @@ function loadSingleFrame(index) {
     img.decoding = 'async';
     img.src = getFramePath(index);
     img.onload = () => {
-      images[index] = img;
-      loaded[index] = 1;
-      loading[index] = 0;
-      loadedCount++;
-      resolve();
+      const finish = () => {
+        images[index] = img;
+        loaded[index] = 1;
+        loading[index] = 0;
+        loadedCount++;
+        resolve();
+      };
+      // Pre-decode off the main thread so canvas drawImage has zero first-paint jank
+      if (typeof img.decode === 'function') {
+        img.decode().then(finish, finish);
+      } else {
+        finish();
+      }
     };
     img.onerror = () => {
       loading[index] = 0;
@@ -140,9 +150,12 @@ function drawImageCover(img, index = 0) {
   ctx.fillRect(wmX, wmY, wmWidth + 4, wmHeight + 4);
 
   // Dynamically fade out the left gradient overlay as the hero exits
-  const canvasViewport = document.getElementById('canvas-viewport');
   if (canvasViewport) {
-    canvasViewport.style.setProperty('--overlay-left-alpha', (0.85 * (1 - heroExitProgress)).toFixed(3));
+    const nextAlpha = (0.85 * (1 - heroExitProgress)).toFixed(3);
+    if (nextAlpha !== lastOverlayAlpha) {
+      lastOverlayAlpha = nextAlpha;
+      canvasViewport.style.setProperty('--overlay-left-alpha', nextAlpha);
+    }
   }
 }
 
@@ -198,8 +211,10 @@ function onScroll() {
 
   if (window.scrollY > 40) {
     if (scrollPrompt) scrollPrompt.classList.add('hidden');
+    if (navbar) navbar.classList.add('scrolled');
   } else {
     if (scrollPrompt) scrollPrompt.classList.remove('hidden');
+    if (navbar) navbar.classList.remove('scrolled');
   }
 }
 
@@ -221,16 +236,15 @@ function animationLoop() {
   if (frameIdx !== lastRenderedFrame) {
     renderFrame(frameIdx);
     lastRenderedFrame = frameIdx;
+    // Adaptive background queue priority update around current playhead
+    ensureLocalBuffer(frameIdx);
   }
-
-  // Adaptive background queue priority update around current playhead
-  ensureLocalBuffer(frameIdx);
 
   requestAnimationFrame(animationLoop);
 }
 
 // Concurrent queue manager
-const MAX_CONCURRENT = 8;
+const MAX_CONCURRENT = 10;
 let activeDownloads = 0;
 const priorityQueue = [];
 
@@ -268,35 +282,114 @@ function queueFrame(index, highPriority = false) {
   pumpQueue();
 }
 
-// Buffer frames around current playback head
+// Buffer frames around current playback head (closest frames get highest priority)
 function ensureLocalBuffer(centerIdx) {
   const forwardWindow = 30;
   const backwardWindow = 12;
 
-  for (let i = 1; i <= forwardWindow; i++) {
-    queueFrame(centerIdx + i, true);
-  }
-  for (let i = 1; i <= backwardWindow; i++) {
+  for (let i = backwardWindow; i >= 1; i--) {
     queueFrame(centerIdx - i, true);
+  }
+  for (let i = forwardWindow; i >= 1; i--) {
+    queueFrame(centerIdx + i, true);
   }
 }
 
-// Setup skill bars intersection observer
+// Setup scroll reveal animations, active nav tracking, and pointer spotlight
 function setupInteractions() {
-  const skillTrackers = document.querySelectorAll('.skill-fill');
-  if ('IntersectionObserver' in window && skillTrackers.length > 0) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.style.width = entry.target.style.getPropertyValue('--target-width') || '100%';
-        }
-      });
-    }, { threshold: 0.2 });
+  // 1. Staggered Scroll Reveals
+  const staggerGroups = [
+    '.resume-stack-list .resume-entry-card',
+    '.projects-grid .project-card',
+    '.small-projects-grid .project-card-compact',
+    '.skills-matrix-grid .skill-category-card',
+    '.services-mini-grid .service-mini-card'
+  ];
 
-    skillTrackers.forEach((tracker) => {
-      tracker.style.width = '0%';
-      observer.observe(tracker);
+  staggerGroups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      el.style.setProperty('--reveal-delay', `${idx * 90}ms`);
     });
+  });
+
+  const revealTargets = document.querySelectorAll(
+    [
+      '.overview-tag-pill',
+      '.overview-headline',
+      '.overview-bio',
+      '.resume-entry-card',
+      '.overview-tags-row',
+      '.section-header',
+      '.project-card',
+      '.small-projects-header',
+      '.ticker-section',
+      '.skill-category-card',
+      '.services-about-headline',
+      '.services-about-bio',
+      '.service-mini-card',
+      '.certifications-box',
+      '.services-action-row',
+      '.footer-bottom-container'
+    ].join(', ')
+  );
+
+  revealTargets.forEach((el) => el.classList.add('reveal-on-scroll'));
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+
+    // Active navbar link highlighting
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if (sections.length > 0) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const activeId = `#${entry.target.id}`;
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === activeId);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach((section) => navObserver.observe(section));
+    }
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 2. Subtle cursor spotlight on interactive cards (desktop fine pointers only)
+  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    const cardSelector = '.project-card, .skill-category-card, .service-mini-card, .resume-entry-card';
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target.closest(cardSelector);
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
   }
 }
 
@@ -316,10 +409,15 @@ async function init() {
   // 2. Load initial burst (first 25 frames)
   const initialBurst = [];
   const burstCount = 25;
+  let burstLoaded = loaded[0] ? 1 : 0;
+  if (loaderBar) loaderBar.style.width = `${Math.round((burstLoaded / burstCount) * 100)}%`;
+  if (loaderPercent) loaderPercent.textContent = `${Math.round((burstLoaded / burstCount) * 100)}%`;
+
   for (let i = 1; i < burstCount; i++) {
     initialBurst.push(
       loadSingleFrame(i).then(() => {
-        const pct = Math.round((loadedCount / burstCount) * 100);
+        burstLoaded++;
+        const pct = Math.min(Math.round((burstLoaded / burstCount) * 100), 100);
         if (loaderBar) loaderBar.style.width = `${pct}%`;
         if (loaderPercent) loaderPercent.textContent = `${pct}%`;
       })
@@ -338,15 +436,16 @@ async function init() {
 
   // Play Zoom-in Intro Animation
   document.body.classList.add('no-scroll');
-  
+
   setTimeout(() => {
     if (introLogo) introLogo.classList.add('animate-zoom');
-    
+
     // Smoothly reveal UI as logo zooms toward the user
     setTimeout(() => {
       if (introOverlay) introOverlay.classList.add('hidden');
       document.body.classList.remove('no-scroll');
-      
+      document.body.classList.add('site-revealed');
+
       isInitialReady = true;
       requestAnimationFrame(animationLoop);
     }, 700);
