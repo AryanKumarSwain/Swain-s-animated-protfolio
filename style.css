@@ -240,15 +240,16 @@ body.no-scroll {
   -webkit-backdrop-filter: none;
   box-shadow: none;
   border-bottom: 1px solid transparent;
-  transition: padding 0.35s ease, background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  transition: padding 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .navbar.scrolled {
-  padding: 14px 48px;
-  background: rgba(6, 6, 8, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+  padding: 13px 48px;
+  background-color: rgba(6, 6, 8, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .nav-brand {
@@ -1982,8 +1983,62 @@ body.site-revealed .hero-badge-wrap {
 }
 
 /* ==========================================================================
-   SCROLL REVEALS & INTERACTIVE CARD SPOTLIGHT
+   SCROLL REVEALS, LENIS, CURSOR & INTERACTIVE CARD SPOTLIGHT
    ========================================================================== */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Native Hardware Red Chevron Cursor */
+html, body {
+  cursor: url('cursor.png') 1 0, auto;
+}
+
+*, *::before, *::after {
+  cursor: url('cursor.png') 1 0, auto;
+}
+
+a,
+button,
+[role="button"],
+.tilt-card,
+.btn-magnetic,
+.nav-link,
+.social-icon-btn,
+.btn-talk,
+.btn-circle-action,
+.btn-ghost,
+.btn-download-resume,
+.project-card,
+.service-mini-card,
+input,
+select,
+textarea {
+  cursor: url('cursor-hover.png') 1 0, pointer !important;
+}
+
+.parallax-item {
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0px) rotate(var(--pr, 0deg)) skewY(var(--skew, 0deg));
+  will-change: transform;
+  transition: transform 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(28px);
@@ -1993,7 +2048,8 @@ body.site-revealed .hero-badge-wrap {
               filter 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
-.reveal-on-scroll.is-visible {
+.reveal-on-scroll.is-visible,
+.reveal-on-scroll.is-revealed {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
@@ -2002,34 +2058,68 @@ body.site-revealed .hero-badge-wrap {
 .project-card,
 .skill-category-card,
 .service-mini-card,
-.resume-entry-card {
+.resume-entry-card,
+.tilt-card {
   position: relative;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card::before,
 .skill-category-card::before,
 .service-mini-card::before,
-.resume-entry-card::before {
+.resume-entry-card::before,
+.tilt-card::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
+    380px circle at var(--mx, var(--glare-x, 50%)) var(--my, var(--glare-y, 50%)),
     rgba(230, 57, 70, 0.14),
     transparent 65%
   );
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
-  z-index: 2;
+  z-index: 5;
 }
 
 .project-card:hover::before,
 .skill-category-card:hover::before,
 .service-mini-card:hover::before,
-.resume-entry-card:hover::before {
+.resume-entry-card:hover::before,
+.tilt-card:hover::before {
   opacity: 1;
+}
+
+.float-item {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.project-card:hover .float-item {
+  transform: translateY(-8px) scale(1.04);
+}
+
+.btn-magnetic {
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: inline-flex;
+}
+
+.counter-val {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticker-track {
+  will-change: transform;
+  transition: transform 0.15s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="preload" as="image" href="frames/frame_000000.webp" fetchpriority="high">
 </head>
 
@@ -64,21 +64,21 @@
     <div class="nav-actions">
       <div class="nav-socials">
         <a href="https://github.com/AryanKumarSwain" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-          class="social-icon-btn">
+          class="social-icon-btn btn-magnetic">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
           </svg>
         </a>
         <a href="https://linkedin.com/in/aryan-ks/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-          class="social-icon-btn">
+          class="social-icon-btn btn-magnetic">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path
               d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
           </svg>
         </a>
       </div>
-      <a href="#contact" class="btn-talk">
+      <a href="#contact" class="btn-talk btn-magnetic">
         LET'S TALK
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" stroke-linejoin="round">
@@ -96,7 +96,7 @@
     <section class="hero-section" id="hero">
       <div class="hero-grid">
         <!-- Left Hero Content -->
-        <div class="hero-content">
+        <div class="hero-content parallax-item" data-parallax-y="-0.07">
           <div class="hero-title-group">
             <h1 class="hero-headline">
               <span class="hero-word">FULL STACK <span class="hero-star">*</span></span>
@@ -106,6 +106,7 @@
           </div>
 
           <div class="hero-body-block">
+
             <h2 class="hero-statement">
               I BUILD DIGITAL PRODUCTS
               <span class="highlight-red">THAT SCALE &amp; PERFORM.</span>
@@ -113,10 +114,11 @@
             <p class="hero-description">
               Computer Science (AI) engineer crafting multi-tenant SaaS platforms, monorepo web architectures, REST
               APIs, and refined UI/UX with Next.js, TypeScript, Node.js, Prisma, and Python.
+
             </p>
             <div class="hero-signature"><span class="signature-tilde">~</span> ARYAN KUMAR SWAIN</div>
             <div class="hero-cta-row">
-              <a href="#projects" class="btn-circle-action">
+              <a href="#projects" class="btn-circle-action btn-magnetic">
                 <span class="btn-circle-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -126,8 +128,8 @@
                 </span>
                 <span class="btn-circle-text">VIEW MY WORK</span>
               </a>
-              <a href="https://drive.google.com/file/d/1sAzV0rltlivfauJQOvDkUGooqCHcrSQS/view?usp=sharing"
-                target="_blank" rel="noopener noreferrer" class="btn-ghost">
+
+              <a href="/api/resume" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-magnetic">
                 MY RESUME
               </a>
             </div>
@@ -135,7 +137,7 @@
         </div>
 
         <!-- Center Floating Circular Badge -->
-        <div class="hero-badge-wrap">
+        <div class="hero-badge-wrap parallax-item" data-parallax-y="-0.16" data-parallax-rotate="0.25">
           <div class="rotating-badge">
             <svg class="badge-svg-text" viewBox="0 0 200 200">
               <path id="circlePath" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" fill="none" />
@@ -181,6 +183,7 @@
             <span class="pill-dot"></span>
             01 / EXPERIENCE &amp; EDUCATION
           </div>
+
 
           <h2 class="overview-headline">
             ARCHITECTING PRODUCTION SAAS <span class="highlight-red">&amp; FULL-STACK SYSTEMS.</span>
@@ -235,6 +238,7 @@
           <div class="overview-tags-row">
             <span class="tech-pill">NEXT.JS &amp; REACT</span>
             <span class="tech-pill">NODE.JS &amp; PRISMA</span>
+
             <span class="tech-pill">TYPESCRIPT</span>
             <span class="tech-pill">PYTHON &amp; AI/ML</span>
           </div>
@@ -244,9 +248,11 @@
 
     <!-- Selected Work Section -->
     <section class="projects-section" id="projects">
+
       <div class="section-header">
         <h2 class="section-title">FEATURED PROJECTS</h2>
         <a href="https://github.com/AryanKumarSwain" target="_blank" rel="noopener noreferrer" class="section-link">
+
           VIEW ALL REPOSITORIES
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -257,14 +263,16 @@
       </div>
 
       <div class="projects-grid">
+
         <!-- Project 1: Web Builder Pro -->
-        <article class="project-card project-card-dark">
+        <article class="project-card project-card-dark tilt-card">
           <a href="https://wbpro.in" target="_blank" rel="noopener noreferrer" class="project-inner">
             <div class="project-media-box project-gradient-1">
               <div class="project-badge">LIVE DEMO ↗</div>
               <div class="project-mockup-graphic">
                 <div class="mockup-chat-bubble">WEB BUILDER PRO</div>
                 <div class="mockup-subtext">Multi-Tenant School Site Builder</div>
+
               </div>
             </div>
             <div class="project-info">
@@ -289,7 +297,7 @@
         </article>
 
         <!-- Project 2: Timetable Pro -->
-        <article class="project-card project-card-accent">
+        <article class="project-card project-card-accent tilt-card">
           <a href="https://timetablepro.webncode.in" target="_blank" rel="noopener noreferrer" class="project-inner">
             <div class="project-media-box project-gradient-2">
               <div class="project-badge">LIVE DEMO ↗</div>
@@ -321,7 +329,7 @@
         </article>
 
         <!-- Project 3: Teacher Syllabus Tracker -->
-        <article class="project-card project-card-dark">
+        <article class="project-card project-card-dark tilt-card">
           <a href="https://github.com/AryanKumarSwain/Aryan-s-teacher-syllabus-tracker" target="_blank"
             rel="noopener noreferrer" class="project-inner">
             <div class="project-media-box project-gradient-3">
@@ -335,7 +343,8 @@
               <div class="project-titles">
                 <h3 class="project-name">TEACHER SYLLABUS TRACKER</h3>
                 <p class="project-desc">Scalable Turborepo monorepo separating a Node.js/Express backend, Next.js
-                  frontend, and shared Prisma ORM database package for real-time curriculum tracking and reporting.</p>
+                  frontend, and shared Prisma ORM database package for real-time curriculum tracking and reporting.
+                </p>
                 <div class="project-tech-list">
                   <span class="project-tech-chip">Next.js</span>
                   <span class="project-tech-chip">Node.js</span>
@@ -358,7 +367,7 @@
         <span class="small-projects-label">MORE BUILDS &amp; INTERACTIVE APPS</span>
       </div>
       <div class="small-projects-grid">
-        <article class="project-card project-card-compact">
+        <article class="project-card project-card-compact tilt-card">
           <a href="https://doddles.devv.in" target="_blank" rel="noopener noreferrer" class="project-compact-inner">
             <div class="project-compact-top">
               <h3 class="project-name">DODDLES</h3>
@@ -371,7 +380,7 @@
           </a>
         </article>
 
-        <article class="project-card project-card-compact">
+        <article class="project-card project-card-compact tilt-card">
           <a href="https://secretdrop.devv.in" target="_blank" rel="noopener noreferrer" class="project-compact-inner">
             <div class="project-compact-top">
               <h3 class="project-name">SECRETDROP</h3>
@@ -384,7 +393,7 @@
           </a>
         </article>
 
-        <article class="project-card project-card-compact">
+        <article class="project-card project-card-compact tilt-card">
           <a href="https://friendly.devv.in" target="_blank" rel="noopener noreferrer" class="project-compact-inner">
             <div class="project-compact-top">
               <h3 class="project-name">FRIENDLY</h3>
@@ -400,331 +409,338 @@
     </section>
 
     <!-- Technologies Ticker & Categorized Skills Matrix -->
-    <section class="ticker-section" id="technologies">
-      <div class="ticker-label-wrap">
-        <span class="ticker-label">TECHNOLOGIES &amp; TOOLS</span>
-      </div>
-      <div class="ticker-track">
-        <div class="ticker-content">
-          <span class="ticker-item">NEXT.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">REACT.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">TYPESCRIPT</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">NODE.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">EXPRESS.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">PRISMA ORM</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">POSTGRESQL</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">MYSQL</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">MONGODB</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">FASTAPI</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">DJANGO</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">PYTHON</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">TAILWIND CSS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">SHADCN UI</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">TURBOREPO</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">SCIKIT-LEARN</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">OPENCV</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">FIGMA</span>
-          <span class="ticker-dot">•</span>
-        </div>
-        <div class="ticker-content" aria-hidden="true">
-          <span class="ticker-item">NEXT.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">REACT.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">TYPESCRIPT</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">NODE.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">EXPRESS.JS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">PRISMA ORM</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">POSTGRESQL</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">MYSQL</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">MONGODB</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">FASTAPI</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">DJANGO</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">PYTHON</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">TAILWIND CSS</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">SHADCN UI</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">TURBOREPO</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">SCIKIT-LEARN</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">OPENCV</span>
-          <span class="ticker-dot">•</span>
-          <span class="ticker-item">FIGMA</span>
-          <span class="ticker-dot">•</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="skills-matrix-section" aria-label="Technical Skills Breakdown">
-      <div class="skills-matrix-grid">
-        <div class="skill-category-card">
-          <div class="skill-cat-label">LANGUAGES</div>
-          <div class="skill-cat-pills">
-            <span class="tech-pill">Python</span>
-            <span class="tech-pill">C</span>
-            <span class="tech-pill">C++</span>
-            <span class="tech-pill">JavaScript</span>
-            <span class="tech-pill">TypeScript</span>
-            <span class="tech-pill">Dart</span>
+    <section class="ticker-section" id="technologies" data-scroll-velocity="true">
+          <div class="ticker-label-wrap">
+            <span class="ticker-label">TECHNOLOGIES &amp; TOOLS</span>
           </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-cat-label">FRONTEND</div>
-          <div class="skill-cat-pills">
-            <span class="tech-pill">HTML</span>
-            <span class="tech-pill">CSS</span>
-            <span class="tech-pill">React.js</span>
-            <span class="tech-pill">Next.js</span>
-            <span class="tech-pill">Tailwind CSS</span>
-            <span class="tech-pill">Bootstrap</span>
-            <span class="tech-pill">Material-UI</span>
-            <span class="tech-pill">ShadCN UI</span>
+          <div class="ticker-track">
+            <div class="ticker-content">
+              <span class="ticker-item">NEXT.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">REACT.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">TYPESCRIPT</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">NODE.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">EXPRESS.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">PRISMA ORM</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">POSTGRESQL</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">MYSQL</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">MONGODB</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">FASTAPI</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">DJANGO</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">PYTHON</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">TAILWIND CSS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">SHADCN UI</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">TURBOREPO</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">SCIKIT-LEARN</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">OPENCV</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">FIGMA</span>
+              <span class="ticker-dot">•</span>
+            </div>
+            <div class="ticker-content" aria-hidden="true">
+              <span class="ticker-item">NEXT.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">REACT.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">TYPESCRIPT</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">NODE.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">EXPRESS.JS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">PRISMA ORM</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">POSTGRESQL</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">MYSQL</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">MONGODB</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">FASTAPI</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">DJANGO</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">PYTHON</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">TAILWIND CSS</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">SHADCN UI</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">TURBOREPO</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">SCIKIT-LEARN</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">OPENCV</span>
+              <span class="ticker-dot">•</span>
+              <span class="ticker-item">FIGMA</span>
+              <span class="ticker-dot">•</span>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="skill-category-card">
-          <div class="skill-cat-label">BACKEND &amp; DATABASES</div>
-          <div class="skill-cat-pills">
-            <span class="tech-pill">Node.js</span>
-            <span class="tech-pill">Express.js</span>
-            <span class="tech-pill">FastAPI</span>
-            <span class="tech-pill">Django</span>
-            <span class="tech-pill">REST APIs</span>
-            <span class="tech-pill">Prisma ORM</span>
-            <span class="tech-pill">MySQL</span>
-            <span class="tech-pill">PostgreSQL</span>
-            <span class="tech-pill">MongoDB</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-cat-label">ML &amp; DATA SCIENCE</div>
-          <div class="skill-cat-pills">
-            <span class="tech-pill">Scikit-learn</span>
-            <span class="tech-pill">Pandas</span>
-            <span class="tech-pill">NumPy</span>
-            <span class="tech-pill">OpenCV</span>
-            <span class="tech-pill">EDA</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-cat-label">DEVELOPER TOOLS</div>
-          <div class="skill-cat-pills">
-            <span class="tech-pill">Git &amp; GitHub</span>
-            <span class="tech-pill">Bitbucket</span>
-            <span class="tech-pill">JIRA</span>
-            <span class="tech-pill">VS Code</span>
-            <span class="tech-pill">Postman</span>
-            <span class="tech-pill">Turborepo</span>
-            <span class="tech-pill">Husky</span>
-            <span class="tech-pill">Redux</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-cat-label">DESIGN TOOLS</div>
-          <div class="skill-cat-pills">
-            <span class="tech-pill">Figma</span>
-            <span class="tech-pill">Canva</span>
-            <span class="tech-pill">UI/UX Design</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services & Capabilities Section (Frames 535 -> 721: Content strictly on LEFT; Character unobstructed on RIGHT) -->
-    <section class="services-about-section" id="services">
-      <div class="services-about-grid">
-        <!-- Left Content & Information Column -->
-        <div class="services-about-content">
-          <div class="overview-tag-pill">
-            <span class="pill-dot"></span>
-            02 / SERVICES &amp; EXPERTISE
-          </div>
-
-          <h2 class="services-about-headline">
-            DESIGN IS SOLVING PROBLEMS <span class="highlight-red">WITH EMPATHY &amp; CODE.</span>
-          </h2>
-
-          <p class="services-about-bio">
-            I craft modern, scalable web applications and bespoke design systems. From full-stack MERN architectures to
-            intuitive Figma interfaces, every product is engineered for maximum performance, aesthetic precision, and
-            conversion.
-          </p>
-
-          <!-- 4 Services Cards in 2x2 Grid -->
-          <div class="services-mini-grid">
-            <div class="service-mini-card">
-              <div class="service-mini-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="8" y1="21" x2="16" y2="21"></line>
-                  <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-              </div>
-              <div class="service-mini-info">
-                <h3 class="service-mini-title">SAAS &amp; NEXT.JS APPS</h3>
-                <p class="service-mini-desc">Multi-tenant platforms, monorepos &amp; Tailwind UI.</p>
+        <section class="skills-matrix-section" aria-label="Technical Skills Breakdown">
+          <div class="skills-matrix-grid">
+            <div class="skill-category-card">
+              <div class="skill-cat-label">LANGUAGES</div>
+              <div class="skill-cat-pills">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">C</span>
+                <span class="tech-pill">C++</span>
+                <span class="tech-pill">JavaScript</span>
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">Dart</span>
               </div>
             </div>
 
-            <div class="service-mini-card">
-              <div class="service-mini-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                  <path d="M2 2l7.586 7.586"></path>
-                  <circle cx="11" cy="11" r="2"></circle>
-                </svg>
-              </div>
-              <div class="service-mini-info">
-                <h3 class="service-mini-title">UI/UX &amp; DESIGN SYSTEMS</h3>
-                <p class="service-mini-desc">Figma prototypes, ShadCN UI &amp; accessible interfaces.</p>
+            <div class="skill-category-card">
+              <div class="skill-cat-label">FRONTEND</div>
+              <div class="skill-cat-pills">
+                <span class="tech-pill">HTML</span>
+                <span class="tech-pill">CSS</span>
+                <span class="tech-pill">React.js</span>
+                <span class="tech-pill">Next.js</span>
+                <span class="tech-pill">Tailwind CSS</span>
+                <span class="tech-pill">Bootstrap</span>
+                <span class="tech-pill">Material-UI</span>
+                <span class="tech-pill">ShadCN UI</span>
               </div>
             </div>
 
-            <div class="service-mini-card">
-              <div class="service-mini-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                  </polygon>
-                </svg>
+            <div class="skill-category-card">
+              <div class="skill-cat-label">BACKEND &amp; DATABASES</div>
+              <div class="skill-cat-pills">
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Express.js</span>
+                <span class="tech-pill">FastAPI</span>
+                <span class="tech-pill">Django</span>
+                <span class="tech-pill">REST APIs</span>
+                <span class="tech-pill">Prisma ORM</span>
+                <span class="tech-pill">MySQL</span>
+                <span class="tech-pill">PostgreSQL</span>
+                <span class="tech-pill">MongoDB</span>
               </div>
-              <div class="service-mini-info">
-                <h3 class="service-mini-title">AI / ML &amp; PYTHON</h3>
-                <p class="service-mini-desc">Scikit-learn, Pandas, OpenCV &amp; FastAPI/Django.</p>
+            </div>
+
+            <div class="skill-category-card">
+              <div class="skill-cat-label">ML &amp; DATA SCIENCE</div>
+              <div class="skill-cat-pills">
+                <span class="tech-pill">Scikit-learn</span>
+                <span class="tech-pill">Pandas</span>
+                <span class="tech-pill">NumPy</span>
+                <span class="tech-pill">OpenCV</span>
+                <span class="tech-pill">EDA</span>
+              </div>
+            </div>
+
+            <div class="skill-category-card">
+              <div class="skill-cat-label">DEVELOPER TOOLS</div>
+              <div class="skill-cat-pills">
+                <span class="tech-pill">Git &amp; GitHub</span>
+                <span class="tech-pill">Bitbucket</span>
+                <span class="tech-pill">JIRA</span>
+                <span class="tech-pill">VS Code</span>
+                <span class="tech-pill">Postman</span>
+                <span class="tech-pill">Turborepo</span>
+                <span class="tech-pill">Husky</span>
+                <span class="tech-pill">Redux</span>
               </div>
             </div>
 
-            <div class="service-mini-card">
-              <div class="service-mini-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <div class="service-mini-info">
-                <h3 class="service-mini-title">APIS &amp; DATABASES</h3>
-                <p class="service-mini-desc">Node.js, Express, Prisma ORM, SQL &amp; MongoDB.</p>
+            <div class="skill-category-card">
+              <div class="skill-cat-label">DESIGN TOOLS</div>
+              <div class="skill-cat-pills">
+                <span class="tech-pill">Figma</span>
+                <span class="tech-pill">Canva</span>
+                <span class="tech-pill">UI/UX Design</span>
               </div>
             </div>
           </div>
+        </section>
 
-          <!-- Verified Certifications -->
-          <div class="certifications-box">
-            <div class="certifications-header">
-              <span class="certifications-title">VERIFIED CERTIFICATIONS</span>
-              <a href="https://1drv.ms/w/c/2ceef7ce42684154/IQCuzVRRnkC0TLohA1wPhVlMAabeARd8uRovPQ7JSqboucs?e=A4rXVs"
-                target="_blank" rel="noopener noreferrer" class="certifications-link">VIEW CERTIFICATES ↗</a>
+        <!-- Services & Capabilities Section (Frames 535 -> 721: Content strictly on LEFT; Character unobstructed on RIGHT) -->
+        <section class="services-about-section" id="services">
+          <div class="services-about-grid">
+            <!-- Left Content & Information Column -->
+            <div class="services-about-content">
+              <div class="overview-tag-pill">
+                <span class="pill-dot"></span>
+                02 / SERVICES &amp; EXPERTISE
+              </div>
+
+              <h2 class="services-about-headline">
+                DESIGN IS SOLVING PROBLEMS <span class="highlight-red">WITH EMPATHY &amp; CODE.</span>
+              </h2>
+
+              <p class="services-about-bio">
+                I craft modern, scalable web applications and bespoke design systems. From full-stack MERN and Next.js
+                architectures to intuitive Figma interfaces, every product is engineered for maximum performance,
+                aesthetic precision, and conversion.
+              </p>
+
+                <!-- 4 Services Cards in 2x2 Grid -->
+                <div class="services-mini-grid">
+                  <div class="service-mini-card tilt-card reveal-on-scroll parallax-item" data-parallax-y="-0.07"
+                    data-parallax-x="-8">
+                    <div class="service-mini-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                      </svg>
+                    </div>
+                    <div class="service-mini-info">
+                      <h3 class="service-mini-title">SAAS &amp; NEXT.JS APPS</h3>
+                      <p class="service-mini-desc">Multi-tenant platforms, monorepos &amp; Tailwind UI.</p>
+                    </div>
+                  </div>
+
+                  <div class="service-mini-card tilt-card reveal-on-scroll parallax-item" data-parallax-y="-0.14"
+                    data-parallax-x="8">
+                    <div class="service-mini-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                        <path d="M2 2l7.586 7.586"></path>
+                        <circle cx="11" cy="11" r="2"></circle>
+                      </svg>
+                    </div>
+                    <div class="service-mini-info">
+                      <h3 class="service-mini-title">UI/UX &amp; DESIGN SYSTEMS</h3>
+                      <p class="service-mini-desc">Figma prototypes, ShadCN UI &amp; accessible interfaces.</p>
+                    </div>
+                  </div>
+
+                  <div class="service-mini-card tilt-card reveal-on-scroll parallax-item" data-parallax-y="-0.09"
+                    data-parallax-x="-6">
+                    <div class="service-mini-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon
+                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                      </svg>
+                    </div>
+                    <div class="service-mini-info">
+                      <h3 class="service-mini-title">AI / ML &amp; PYTHON</h3>
+                      <p class="service-mini-desc">Scikit-learn, Pandas, OpenCV &amp; FastAPI/Django.</p>
+                    </div>
+                  </div>
+
+                  <div class="service-mini-card tilt-card reveal-on-scroll parallax-item" data-parallax-y="-0.16"
+                    data-parallax-x="6">
+                    <div class="service-mini-icon">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                      </svg>
+                    </div>
+                    <div class="service-mini-info">
+                      <h3 class="service-mini-title">APIS &amp; DATABASES</h3>
+                      <p class="service-mini-desc">Node.js, Express, Prisma ORM, SQL &amp; MongoDB.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Verified Certifications -->
+                <div class="certifications-box">
+                  <div class="certifications-header">
+                    <span class="certifications-title">VERIFIED CERTIFICATIONS</span>
+                    <a href="https://1drv.ms/w/c/2ceef7ce42684154/IQCuzVRRnkC0TLohA1wPhVlMAabeARd8uRovPQ7JSqboucs?e=A4rXVs"
+                      target="_blank" rel="noopener noreferrer" class="certifications-link">VIEW CERTIFICATES ↗</a>
+                  </div>
+                  <ul class="certifications-list">
+                    <li><span>Career Essentials in Generative AI</span> <span class="cert-issuer">Microsoft &amp;
+                        LinkedIn</span></li>
+                    <li><span>Machine Learning with Python</span> <span class="cert-issuer">freeCodeCamp</span></li>
+                    <li><span>Succeeding in Web Development: Full Stack &amp; Front End</span> <span
+                        class="cert-issuer">LinkedIn Learning</span></li>
+                    <li><span>Problem Solving through Programming in C</span> <span class="cert-issuer">NPTEL (MoE,
+                        Govt. of
+                        India)</span></li>
+                  </ul>
+                </div>
+
+                <!-- Skills & Action Row -->
+                <div class="services-action-row">
+                  <a href="/api/resume" target="_blank" rel="noopener noreferrer"
+                    class="btn-download-resume btn-magnetic">
+                    DOWNLOAD RESUME
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="7 10 12 15 17 10"></polyline>
+                          <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                      </a>
+                      <div class="services-tech-tags">
+                        <span class="tech-pill">NEXT.JS</span>
+                        <span class="tech-pill">TYPESCRIPT</span>
+                        <span class="tech-pill">PRISMA</span>
+                        <span class="tech-pill">PYTHON</span>
+                      </div>
+                    </div>
             </div>
-            <ul class="certifications-list">
-              <li><span>Career Essentials in Generative AI</span> <span class="cert-issuer">Microsoft &amp;
-                  LinkedIn</span></li>
-              <li><span>Machine Learning with Python</span> <span class="cert-issuer">freeCodeCamp</span></li>
-              <li><span>Succeeding in Web Development: Full Stack &amp; Front End</span> <span
-                  class="cert-issuer">LinkedIn Learning</span></li>
-              <li><span>Problem Solving through Programming in C</span> <span class="cert-issuer">NPTEL (MoE, Govt. of
-                  India)</span></li>
-            </ul>
-          </div>
 
-          <!-- Skills & Action Row -->
-          <div class="services-action-row">
-            <a href="https://drive.google.com/file/d/1sAzV0rltlivfauJQOvDkUGooqCHcrSQS/view?usp=sharing" target="_blank"
-              rel="noopener noreferrer" class="btn-download-resume">
-              DOWNLOAD RESUME
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
-            <div class="services-tech-tags">
-              <span class="tech-pill">NEXT.JS</span>
-              <span class="tech-pill">TYPESCRIPT</span>
-              <span class="tech-pill">PRISMA</span>
-              <span class="tech-pill">PYTHON</span>
+            <!-- Right spacer column: 100% transparent & open for character who is on the right facing left -->
+            <div class="services-character-space" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- Finale & Clean Footer (Frames 721 -> 872: Character centered with no elements overlapping) -->
+        <footer class="site-finale-footer" id="contact">
+          <!-- 100% open vertical canvas space for centered character -->
+          <div class="finale-character-stage" aria-hidden="true"></div>
+
+          <!-- Footer as it is -->
+          <div class="footer-bottom-container reveal-on-scroll parallax-item" data-parallax-y="-0.05">
+            <div class="footer-top-row">
+              <div class="footer-bottom-brand">
+                <img src="swainLogo.png" alt="Aryan Kumar Swain" class="footer-bottom-logo">
+              </div>
+
+              <div class="footer-bottom-socials">
+                <a href="https://github.com/AryanKumarSwain" target="_blank" rel="noopener noreferrer"
+                  class="footer-link-item btn-magnetic">GitHub ↗</a>
+                <a href="https://linkedin.com/in/aryan-ks/" target="_blank" rel="noopener noreferrer"
+                  class="footer-link-item btn-magnetic">LinkedIn ↗</a>
+                <a href="https://x.com/Aryannn_KS" target="_blank" rel="noopener noreferrer"
+                  class="footer-link-item btn-magnetic">X (Twitter) ↗</a>
+                <a href="https://www.instagram.com/aaryankumarswain" target="_blank" rel="noopener noreferrer"
+                  class="footer-link-item btn-magnetic">Instagram ↗</a>
+                <a href="mailto:aryannn.ks@gmail.com"
+                  class="footer-link-item footer-mail-btn btn-magnetic">aryannn.ks@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+              <span class="footer-copy">© 2026 ARYAN KUMAR SWAIN</span>
+              <span class="footer-rights">ALL RIGHTS RESERVED</span>
             </div>
           </div>
-        </div>
-
-        <!-- Right spacer column: 100% transparent & open for character who is on the right facing left -->
-        <div class="services-character-space" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- Finale & Clean Footer (Frames 721 -> 872: Character centered with no elements overlapping) -->
-    <footer class="site-finale-footer" id="contact">
-      <!-- 100% open vertical canvas space for centered character -->
-      <div class="finale-character-stage" aria-hidden="true"></div>
-
-      <!-- Footer as it is -->
-      <div class="footer-bottom-container">
-        <div class="footer-top-row">
-          <div class="footer-bottom-brand">
-            <img src="swainLogo.png" alt="Aryan Kumar Swain" class="footer-bottom-logo">
-          </div>
-
-          <div class="footer-bottom-socials">
-            <a href="https://github.com/AryanKumarSwain" target="_blank" rel="noopener noreferrer"
-              class="footer-link-item">GitHub ↗</a>
-            <a href="https://linkedin.com/in/aryan-ks/" target="_blank" rel="noopener noreferrer"
-              class="footer-link-item">LinkedIn ↗</a>
-            <a href="https://x.com/Aryannn_KS" target="_blank" rel="noopener noreferrer" class="footer-link-item">X
-              (Twitter) ↗</a>
-            <a href="https://www.instagram.com/aaryankumarswain" target="_blank" rel="noopener noreferrer"
-              class="footer-link-item">Instagram ↗</a>
-            <a href="mailto:aryannn.ks@gmail.com" class="footer-link-item footer-mail-btn">aryannn.ks@gmail.com</a>
-          </div>
-        </div>
-
-        <div class="footer-bottom-bar">
-          <span class="footer-copy">© 2026 ARYAN KUMAR SWAIN</span>
-          <span class="footer-rights">ALL RIGHTS RESERVED</span>
-        </div>
-      </div>
-    </footer>
+        </footer>
 
   </main>
 
-  <script type="module" src="main.js?v=11"></script>
+  <script src="lenis.min.js"></script>
+  <script type="module" src="main.js?v=12"></script>
 </body>
 
 </html>
